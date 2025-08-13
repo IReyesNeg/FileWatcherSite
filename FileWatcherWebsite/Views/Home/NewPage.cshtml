@@ -1,3 +1,18 @@
 ﻿@model NewPageViewModel
 
 <h2>@Model.Title</h2>
+
+<p>
+	Some change to push to Azure.
+</p>
+
+<button onclick="myFunction()">Click Me!</button>
+
+@section Scripts {
+	<script>
+		var title = '@Model.Title';
+		function myFunction() {
+			alert(title);
+		}
+	</script>
+}
