@@ -40,5 +40,20 @@ public class EmailLogRepository
 
         return items;
     }
+
+    //DELETE FUNCTION
+    public async Task DeleteLogAsync(int id)
+    {
+        await using var conn = new SqlConnection(_connString);
+        await conn.OpenAsync();
+
+        const string sql = @"DELETE FROM dbo.EmailLog WHERE Id = @Id;";
+
+        await using var cmd = new SqlCommand(sql, conn);
+        cmd.Parameters.AddWithValue("@Id", id);
+
+        await cmd.ExecuteNonQueryAsync();
+    }
+
 }
 
