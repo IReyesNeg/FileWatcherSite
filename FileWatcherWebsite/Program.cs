@@ -9,6 +9,8 @@ namespace FileWatcherWebsite
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
+            builder.Services.AddScoped<FileWatcherWebsite.Data.FileWatcherRepository>(); // Added this to inject dependency for FileWatcherRepository
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
